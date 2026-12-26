@@ -236,7 +236,7 @@ input.noteErr{outline:2px solid #b3261e;background:#fdecea!important}
 
 <div id="authGate" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="authTitle" style="display: flex;">
   <div class="auth-box">
-    <h2 id="authTitle">🔐 Connexion à l’application</h2>
+    <h2 id="authTitle">🔐 Connexion à l’application</h2><div id="loginClock" aria-live="off" style="text-align:center;margin:0 0 14px;padding:8px 10px;border-radius:10px;background:#eef6f2"><div id="lcDate" style="font-size:13px;font-weight:600;color:#475467"></div><div id="lcTime" style="font-size:26px;font-weight:700;letter-spacing:1px;color:#1b6e4f;font-variant-numeric:tabular-nums"></div></div>
     <p class="mu" style="margin:0 0 14px;font-size:13px">Connectez-vous avec votre identifiant et votre mot de passe (<b>Administrateur</b> ou <b>Membre</b>).</p>
     <form id="loginForm">
       <div class="field">
@@ -1825,5 +1825,6 @@ ensureUsers().then(()=>{
 })();
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".eyebtn");if(!b)return;e.preventDefault();var i=document.getElementById(b.dataset.eye);if(!i)return;var on;if(i.type==="password"){i.type="text";on=true}else if(i.classList.contains("eyemask")){on=i.classList.toggle("shown")}else{i.type="password";on=false}b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});</script>
+<script>(function(){function p(){var d=new Date(),a=document.getElementById("lcDate"),t=document.getElementById("lcTime");if(!a||!t)return;var x=d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});a.textContent=x.charAt(0).toUpperCase()+x.slice(1);t.textContent=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}p();setInterval(p,1000)})();</script>
 <script>if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
